@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1 Gap-Fill: Modern Civilization Problems</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f0f5fb 0%, #e6edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -12px rgba(0,20,50,0.35), 0 2px 10px 0 rgba(255,255,255,0.6) inset;
+            padding: 30px 35px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: #0b2b44;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: help;
+        }
+        h1 span {
+            background: #1e4b6e;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 6px 18px;
+            border-radius: 60px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .sub {
+            color: #2c5779;
+            font-size: 1.1rem;
+            margin-top: 0px;
+            margin-bottom: 25px;
+            border-left: 5px solid #f4b836;
+            padding-left: 20px;
+            background: rgba(255,245,210,0.3);
+            border-radius: 0 40px 40px 0;
+        }
+        .passage {
+            background: #ffffffcc;
+            border-radius: 32px;
+            padding: 25px 30px;
+            box-shadow: 0 10px 18px -10px rgba(0,20,40,0.2);
+            border: 1px solid white;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #1d2f44;
+            margin-bottom: 25px;
+        }
+        .gap-input {
+            display: inline-block;
+            width: 130px;
+            min-width: 100px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .gap-input input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid #bdd3e8;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+            text-align: center;
+            font-weight: 500;
+            color: #0f3b5c;
+        }
+        .gap-input input:focus {
+            border-color: #f4b836;
+            box-shadow: 0 0 0 4px rgba(244,184,54,0.15);
+        }
+        .correct-input {
+            border-color: #2e9a6e !important;
+            background: #e1ffef !important;
+        }
+        .wrong-input {
+            border-color: #c94f4f !important;
+            background: #ffe3e3 !important;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 16px -8px rgba(0,40,80,0.3);
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.8);
+            color: #1d4e72;
+        }
+        .btn-primary {
+            background: #1e4b6e;
+            color: white;
+            box-shadow: 0 8px 18px -6px #0b2b44;
+        }
+        .btn-primary:hover {
+            background: #143850;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 22px -10px #1d3f5e;
+        }
+        .key-area {
+            margin-top: 25px;
+            background: #eaf0f8;
+            border-radius: 24px;
+            padding: 15px 25px;
+            display: none;
+            border: 2px dashed #f4b836;
+        }
+        .key-area.show {
+            display: block;
+        }
+        .key-title {
+            font-weight: 700;
+            color: #004070;
+        }
+        .key-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px 50px;
+            margin-top: 10px;
+        }
+        .key-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .word-bank {
+            background: #ffffffd9;
+            border-radius: 50px;
+            padding: 15px 25px;
+            margin: 15px 0 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            justify-content: center;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .word-bank:active {
+            background: #f2f9ff;
+        }
+        .pill {
+            background: #f1f7fd;
+            border-radius: 60px;
+            padding: 8px 22px;
+            font-weight: 600;
+            color: #004070;
+            box-shadow: inset 0 1px 4px #cdddec;
+            border: 1px solid #bdd3e8;
+        }
+        .footnote {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #406e92;
+            text-align: center;
+        }
+        .hint-text {
+            font-size: 0.9rem;
+            color: #537a9f;
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1 title="double‑click title or word bank to reveal answers" id="mainTitle">📋 gap‑fill <span>B1</span></h1>
+    <div class="sub">🌍 Modern civilization · student survey</div>
+
+    <!-- word bank (double‑click to show key) -->
+    <div class="word-bank" id="wordBank" title="double‑click here to see answers">
+        <span class="pill">climate change</span>
+        <span class="pill">international conflicts</span>
+        <span class="pill">poverty and hunger</span>
+        <span class="pill">misinformation</span>
+        <span class="pill">overpopulation</span>
+        <span class="pill">global visibility</span>
+        <span class="pill">media coverage</span>
+        <span class="pill">social issues</span>
+        <span class="pill">direct experience</span>
+        <span class="pill">documentaries</span>
+        <span class="pill">simulations</span>
+        <span class="pill">virtual exchanges</span>
+        <span class="pill">aware</span>
+        <span class="pill">responsible</span>
+        <span class="pill">future</span>
+    </div>
+
+    <!-- gap‑fill passage -->
+    <div class="passage" id="passage">
+        <p>Modern civilization faces a number of serious challenges, and understanding which of them young people find most urgent can help shape <span class="gap-input"><input type="text" id="g1" placeholder="___"></span> policies. The purpose of my project is to analyze the opinions of Zetland students on this issue.</p>
+
+        <p>According to the survey, the majority of respondents, 42%, believe that <span class="gap-input"><input type="text" id="g2" placeholder="___"></span> is the most urgent problem. <span class="gap-input"><input type="text" id="g3" placeholder="___"></span> came second with 27%, while <span class="gap-input"><input type="text" id="g4" placeholder="___"></span> was chosen by 15% of students. Interestingly, issues like the spread of <span class="gap-input"><input type="text" id="g5" placeholder="___"></span> and <span class="gap-input"><input type="text" id="g6" placeholder="___"></span> received much less attention — only 10% and 6% respectively.</p>
+
+        <p>It is clear that climate change dominates the students’ concerns, probably due to its <span class="gap-input"><input type="text" id="g7" placeholder="___"></span> and frequent <span class="gap-input"><input type="text" id="g8" placeholder="___"></span>. However, it is worth noting that international conflicts are also considered highly important by more than a quarter of respondents. In comparison, <span class="gap-input"><input type="text" id="g9" placeholder="___"></span> such as poverty seem to be perceived as less immediate, even though they affect millions of people worldwide.</p>
+
+        <p>One problem that may arise when studying global issues is the lack of <span class="gap-input"><input type="text" id="g10" placeholder="___"></span>. Students may find it difficult to fully understand problems that do not affect them personally. To solve this, educators could use <span class="gap-input"><input type="text" id="g11" placeholder="___"></span>, <span class="gap-input"><input type="text" id="g12" placeholder="___"></span> with people from affected regions, and interactive <span class="gap-input"><input type="text" id="g13" placeholder="___"></span> to make these issues more tangible and relatable.</p>
+
+        <p>In conclusion, I believe that studying modern civilization problems is essential. It helps young people become more <span class="gap-input"><input type="text" id="g14" placeholder="___"></span>, <span class="gap-input"><input type="text" id="g15" placeholder="___"></span>, and motivated to contribute to solutions. Only by understanding the challenges we face can we hope to build a better <span class="gap-input"><input type="text" id="g16" placeholder="___"></span>.</p>
+    </div>
+
+    <!-- controls (NO show answers button) -->
+    <div class="btn-group">
+        <button class="btn btn-primary" id="checkBtn">✅ Check my answers</button>
+        <button class="btn" id="clearBtn">🗑️ Clear all</button>
+    </div>
+
+    <!-- hidden answer key area (appears on double‑click) -->
+    <div class="key-area" id="keyArea">
+        <div class="key-title">📌 Suggested answers (word bank order):</div>
+        <div class="key-grid">
+            <div class="key-item">1. future</div>
+            <div class="key-item">2. climate change</div>
+            <div class="key-item">3. international conflicts</div>
+            <div class="key-item">4. poverty and hunger</div>
+            <div class="key-item">5. misinformation</div>
+            <div class="key-item">6. overpopulation</div>
+            <div class="key-item">7. global visibility</div>
+            <div class="key-item">8. media coverage</div>
+            <div class="key-item">9. social issues</div>
+            <div class="key-item">10. direct experience</div>
+            <div class="key-item">11. documentaries</div>
+            <div class="key-item">12. virtual exchanges</div>
+            <div class="key-item">13. simulations</div>
+            <div class="key-item">14. aware</div>
+            <div class="key-item">15. responsible</div>
+            <div class="key-item">16. future</div>
+        </div>
+        <p style="margin-top:12px; font-size:0.9rem;">✨ double‑click title or word bank again to hide</p>
+    </div>
+
+    <div class="hint-text">
+        💡 double‑click the title or the word bank to show/hide answers
+    </div>
+    <div class="footnote">
+        ⚡ type your answers → click 'check' → correct turns green, wrong turns red.
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Expected answers (trimmed, lowercased for comparison)
+        const expected = [
+            "future",                   // 1
+            "climate change",            // 2
+            "international conflicts",   // 3
+            "poverty and hunger",        // 4
+            "misinformation",            // 5
+            "overpopulation",            // 6
+            "global visibility",         // 7
+            "media coverage",            // 8
+            "social issues",             // 9
+            "direct experience",         // 10
+            "documentaries",             // 11
+            "virtual exchanges",          // 12
+            "simulations",               // 13
+            "aware",                     // 14
+            "responsible",               // 15
+            "future"                     // 16
+        ];
+
+        // Get all input elements
+        const inputs = [];
+        for (let i = 1; i <= 16; i++) {
+            inputs.push(document.getElementById(`g${i}`));
+        }
+
+        // Normalize function: lower case, trim, replace multiple spaces with one
+        function normalize(str) {
+            if (!str) return "";
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        // Check answers
+        function checkAnswers() {
+            inputs.forEach((input, index) => {
+                const userVal = normalize(input.value);
+                const expectedVal = expected[index].toLowerCase();
+
+                input.classList.remove('correct-input', 'wrong-input');
+
+                if (userVal === expectedVal) {
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                }
+            });
+        }
+
+        // Clear all fields and remove colour classes
+        function clearAll() {
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('correct-input', 'wrong-input');
+            });
+        }
+
+        // Show/hide key area
+        const keyArea = document.getElementById('keyArea');
+        function toggleKey() {
+            keyArea.classList.toggle('show');
+        }
+
+        // Event listeners for double‑click on title and word bank
+        document.getElementById('mainTitle').addEventListener('dblclick', toggleKey);
+        document.getElementById('wordBank').addEventListener('dblclick', toggleKey);
+
+        // Buttons
+        document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+        document.getElementById('clearBtn').addEventListener('click', clearAll);
+
+        // Optionally hide key if it's shown and user clicks clear? no, keep independent.
+
+        // double‑click on key area hides it (convenience)
+        keyArea.addEventListener('dblclick', function() {
+            keyArea.classList.remove('show');
+        });
+    })();
+</script>
+</body>
+</html>
